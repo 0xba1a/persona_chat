@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Chat</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "dexie": "https://cdn.jsdelivr.net/npm/dexie@4/dist/dexie.min.mjs",
+      "@mlc-ai/web-llm": "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/lib/index.js",
+      "@xenova/transformers": "https://cdn.jsdelivr.net/npm/@xenova/transformers/dist/transformers.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Setup Screen (shown on first run) -->
+  <div id="setup-screen" class="screen hidden"></div>
+
+  <!-- Main App -->
+  <div id="app" class="screen hidden">
+
+    <!-- Header -->
+    <header id="header">
+      <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <h1>Persona Chat</h1>
+      <button id="settings-btn" aria-label="Settings">⚙️</button>
+    </header>
+
+    <!-- Main Content Area -->
+    <div id="main-content">
+
+      <!-- Character Sidebar -->
+      <aside id="sidebar"></aside>
+
+      <!-- Chat Area -->
+      <div id="chat-container">
+        <div id="message-list" role="log" aria-live="polite"></div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="hidden">
+          <span id="typing-name"></span>
+          <span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>
+        </div>
+
+        <!-- Input Bar -->
+        <div id="input-bar">
+          <textarea id="message-input"
+            placeholder="Type a message..."
+            rows="1"
+            aria-label="Message input"></textarea>
+          <button id="send-btn" aria-label="Send message">Send</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden"></div>
+
+    <!-- Character Config Panel -->
+    <div id="character-config-panel" class="modal hidden"></div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
